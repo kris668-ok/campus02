@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>校园小助手</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login-body">
+    <div class="login-box">
+        <h2>校园小助手</h2>
+        <form action="/do_login" method="post">
+            <div class="input-item">
+                <label>用户名</label>
+                <input type="text" name="username" placeholder="请输入用户名" required>
+            </div>
+            <div class="input-item">
+                <label>密码</label>
+                <input type="password" name="password" placeholder="请输入密码" required>
+            </div>
+            <button type="submit" class="btn-login">登录</button>
+        </form>
+        <!-- 新增：注册入口 -->
+        <p style="margin-top: 15px;">还没有账号？<a href="/register" style="color: #1e40af; text-decoration: none; font-weight: 500;">立即注册</a></p>
+        <p style="margin-top: 25px; font-size: 12px; color: #999;">© 2026 校园小助手 计算机设计大赛作品</p>
+    </div>
+</body>
+</html>

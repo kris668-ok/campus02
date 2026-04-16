@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>校园小助手</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="header-bar">
+        <div class="title">校园小助手</div>
+        <div class="user-info">
+            欢迎你，{{ user }}
+            {% if admin %}
+            <a href="/admin" style="color:#ffd700;margin:0 10px;">管理后台</a>
+            {% endif %}
+            <a href="/profile" style="color:#ffd700;margin:0 10px;">个人中心</a>
+            <a href="/logout" class="logout">退出登录</a>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="service-sidebar">
+            <h3>校园服务</h3>
+            <a href="/schedule" class="service-btn active">📅 课程表管理</a>
+            <a href="/gpa" class="service-btn">📊 绩点计算器</a>
+            <a href="/notice" class="service-btn">📢 校园通知</a>
+            <a href="/pdf2word" class="service-btn">📄 PDF 转 Word</a>
+            <a href="/ocr" class="service-btn">🔍 图片转文字</a>
+            <a href="/qrcode" class="service-btn">🖼️ 二维码生成</a>
+        </div>
+
+        <!-- 👇 这里我修好了！自动跳转到真正的课程表！ -->
+        <div class="content-container">
+            <script>
+                window.location.href = "/schedule";
+            </script>
+        </div>
+    </div>
+</body>
+</html>

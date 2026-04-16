@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>个人中心</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="header-bar">
+        <div class="title">个人中心</div>
+        <div class="user-info">
+            <a href="/" style="color:#ffd700;margin-right:10px;">返回首页</a>
+            <a href="/logout" class="logout">退出</a>
+        </div>
+    </div>
+    <div style="max-width:600px;margin:40px auto;background:#fff;padding:30px;border-radius:12px;">
+        <h3 style="color:#1e40af;margin-bottom:20px;">我的信息</h3>
+        <p>用户名：{{ user[0] }}</p>
+        <p>身份：{{ '管理员' if user[1]==1 else '学生' }}</p>
+        <hr style="margin:20px 0;">
+
+        <h4 style="margin-bottom:15px;">修改密码</h4>
+        <form method="post" action="/update_pwd">
+            <div class="input-item">
+                <label>原密码</label>
+                <input type="password" name="old_pwd" required>
+            </div>
+            <div class="input-item">
+                <label>新密码</label>
+                <input type="password" name="new_pwd" required>
+            </div>
+            <button class="btn-login" type="submit">确认修改</button>
+        </form>
+    </div>
+</body>
+</html>

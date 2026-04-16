@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>PDF转Word - 校园小助手</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="header-bar">
+        <div class="title">校园小助手</div>
+        <div class="user-info">
+            <a href="/" style="color:#ffd700; margin-right:15px;">返回聊天</a>
+            <a href="/logout" class="logout">退出登录</a>
+        </div>
+    </div>
+
+    <div style="max-width:700px; margin:50px auto; background:#fff; padding:40px; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.05);">
+        <h2 style="text-align:center; color:#1e40af; margin-bottom:30px;">PDF 转 Word 工具</h2>
+
+        {% if not success %}
+        <form action="/do_pdf2word" method="post" enctype="multipart/form-data">
+            <div style="margin-bottom:20px;">
+                <label style="display:block; margin-bottom:8px; font-size:15px;">选择 PDF 文件</label>
+                <input type="file" name="file" accept=".pdf" required style="width:100%; padding:10px; border:1px solid #ddd; border-radius:6px;">
+            </div>
+            <button type="submit" style="width:100%; padding:14px; background:#1e40af; color:#fff; border:none; border-radius:8px; font-size:16px; cursor:pointer;">开始转换</button>
+        </form>
+        {% else %}
+        <div style="text-align:center; padding:30px;">
+            <h3>✅ 转换成功！</h3>
+            <p style="margin:15px 0;">文件已准备好，请点击下载</p>
+            <a href="/download/{{ filename }}" style="display:inline-block; padding:12px 24px; background:#1e40af; color:#fff; border-radius:8px; text-decoration:none;">下载 Word 文件</a>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

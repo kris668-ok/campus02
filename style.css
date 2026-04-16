@@ -1,0 +1,274 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Microsoft YaHei", sans-serif;
+}
+
+body {
+    background: #f5f7fa;
+    color: #333;
+}
+
+/* ----------------- 登录页 ----------------- */
+.login-body {
+    background: linear-gradient(135deg, #1f5faf, #3b82f6);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-box {
+    background: #fff;
+    width: 420px;
+    padding: 40px 35px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+.login-box h2 {
+    font-size: 24px;
+    color: #1e40af;
+    margin-bottom: 30px;
+}
+
+.input-item {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-item label {
+    display: block;
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 6px;
+}
+
+.input-item input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.btn-login {
+    width: 100%;
+    padding: 13px;
+    background: #1d4ed8;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.btn-login:hover {
+    background: #1e40af;
+}
+
+.login-box p {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #999;
+}
+
+/* ----------------- 顶部导航 ----------------- */
+.header-bar {
+    background: #1e40af;
+    color: #fff;
+    padding: 16px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.header-bar .title {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.logout {
+    color: #ffd700;
+    text-decoration: none;
+}
+
+/* ----------------- 主体布局 ----------------- */
+.main-container {
+    display: flex;
+    max-width: 1400px;
+    margin: 20px auto;
+    gap: 20px;
+    height: calc(100vh - 100px);
+}
+
+/* 左侧：校园服务栏（固定） */
+.service-sidebar {
+    width: 220px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.service-sidebar h3 {
+    color: #1e40af;
+    font-size: 18px;
+    text-align: center;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.service-btn {
+    display: block;
+    padding: 14px 16px;
+    background: #f0f4f9;
+    color: #1e40af;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: all 0.3s;
+    text-align: center;
+}
+
+.service-btn:hover, .service-btn.active {
+    background: #1e40af;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(30, 64, 175, 0.2);
+}
+
+/* 右侧：主内容容器 */
+.content-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* 上半部分：核心功能区（占75%高度） */
+.function-area {
+    flex: 3;
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    overflow-y: auto;
+}
+
+.function-area h2 {
+    color: #1e40af;
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+/* 课程表样式 */
+.schedule-table table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.schedule-table th, .schedule-table td {
+    border: 1px solid #e0e6ed;
+    padding: 12px;
+    min-height: 60px;
+}
+
+.schedule-table th {
+    background: #f0f4f9;
+    color: #1e40af;
+    font-weight: bold;
+}
+
+.add-course-btn {
+    margin-top: 20px;
+    padding: 12px 24px;
+    background: #1e40af;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.add-course-btn:hover {
+    background: #1d4ed8;
+}
+
+/* 下半部分：迷你聊天框（占25%高度，弱化） */
+.mini-chat-box {
+    flex: 1;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.chat-history {
+    flex: 1;
+    padding: 15px 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.msg {
+    max-width: 70%;
+    padding: 8px 12px;
+    border-radius: 8px;
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.user-msg {
+    background: #3b82f6;
+    color: #fff;
+    align-self: flex-end;
+}
+
+.ai-msg {
+    background: #eef2f8;
+    color: #333;
+    align-self: flex-start;
+}
+
+.chat-input {
+    display: flex;
+    gap: 10px;
+    padding: 12px 20px;
+    border-top: 1px solid #eee;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.chat-input button {
+    padding: 10px 20px;
+    background: #1e40af;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.chat-input button:hover {
+    background: #1d4ed8;
+}

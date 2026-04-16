@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>课程表管理 - 校园小助手</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .modal{
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.5);
+            display:none;
+            justify-content:center;
+            align-items:center;
+            z-index:999;
+        }
+        .modal-content{
+            background:#fff;
+            padding:30px;
+            border-radius:12px;
+            width:450px;
+            box-shadow:0 8px 30px rgba(0,0,0,0.2);
+        }
+        .form-row{
+            margin-bottom:15px;
+        }
+        .form-row label{
+            display:block;
+            margin-bottom:5px;
+            font-weight:bold;
+            color:#333;
+        }
+        .form-row input, .form-row select{
+            width:100%;
+            padding:10px 14px;
+            border:1px solid #ddd;
+            border-radius:8px;
+            font-size:14px;
+        }
+        .modal-btns{
+            display:flex;
+            gap:10px;
+            margin-top:20px;
+            justify-content:flex-end;
+        }
+        .btn-cancel{
+            background:#ccc !important;
+            color:#333 !important;
+        }
+        .course-block{
+            padding:8px;
+            border-radius:6px;
+            font-size:12px;
+            margin:3px;
+            cursor:pointer;
+            color:#fff;
+            line-height:1.4;
+        }
+        .course-block .del{
+            color:#ffaaaa;
+            float:right;
+            font-weight:bold;
+            cursor:pointer;
+            text-decoration:none;
+        }
+        .course-block .info{
+            font-size:11px;
+            opacity:0.9;
+            margin-top:2px;
+        }
+        .schedule-table table{
+            width:100%;
+            border-collapse:separate;
+            border-spacing:4px;
+        }
+        .schedule-table th, .schedule-table td{
+            border:1px solid #e0e6ed;
+            padding:10px;
+            min-height:80px;
+            vertical-align:top;
+            border-radius:6px;
+            background:#f8fafc;
+        }
+        .schedule-table th{
+            background:#f0f4f9;
+            color:#1e40af;
+            font-weight:bold;
+            text-align:center;
+        }
+    </style>
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+</head>
+<body>
+    <div class="header-bar">
+        <div class="title">校园小助手</div>
+        <div class="user-info">
+            欢迎你，{{ user }}
+            {% if admin %}
+            <a href="/admin" style="color:#ffd700;margin:0 10px;">管理后台</a>
+            {% endif %}
+            <a href="/profile" style="color:#ffd700;margin:0 10px;">个人中心</a>
+            <a href="/logout" class="logout">退出登录</a>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="service-sidebar">
+            <h3>校园服务</h3>
+            <a href="/schedule" class="service-btn active">📅 课程表管理</a>
+            <a href="/gpa" class="service-btn">📊 绩点计算器</a>
+            <a href="/notice" class="service-btn">📢 校园通知</a>
+            <a href="/pdf2word" class="service-btn">📄 PDF 转 Word</a>
+            <a href="/ocr" class="service-btn">🔍 图片转文字</a>
+            <a href="/qrcode" class="service-btn">🖼️ 二维码生成</a>
+        </div>
+
+        <div class="content-container">
+            <div class="function-area">
+                <h2>📅 我的课程表</h2>
+                <button class="add-course-btn" onclick="document.getElementById('modal').style.display='flex'">+ 添加课程</button>
+
+                <div class="schedule-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>节次\星期</th>
+                                <th>周一</th><th>周二</th><th>周三</th><th>周四</th><th>周五</th><th>周六</th><th>周日</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% set secs = ["1-2节","3-4节","5-6节","7-8节","9-10节"] %}
+                            {% for s in range(1,6) %}
+                            <tr>
+                                <td>{{ secs[s-1] }}</td>
+                                {% for d in range(1,8) %}
+                                <td>
+                                    {% if courses %}
+                                       {% for c in courses %}
+                                           {% if c[5] == s and c[4] == d %}
+                                                {% set color_loop = loop.index0 % 7 %}
+                                                {% if color_loop == 0 %}
+                                                <div class="course-block" style="background:#1e40af">
+                                                {% elif color_loop == 1 %}
+                                                <div class="course-block" style="background:#2563eb">
+                                                {% elif color_loop == 2 %}
+                                                <div class="course-block" style="background:#3b82f6">
+                                                {% elif color_loop == 3 %}
+                                                <div class="course-block" style="background:#60a5fa">
+                                                {% elif color_loop == 4 %}
+                                                <div class="course-block" style="background:#93c5fd">
+                                                {% elif color_loop == 5 %}
+                                                <div class="course-block" style="background:#0ea5e9">
+                                                {% else %}
+                                                <div class="course-block" style="background:#06b6d4">
+                                                {% endif %}
+                                                    <a href="/del_schedule/{{c[0]}}" class="del">×</a>
+                                                    <strong>{{ c[1] }}</strong>
+                                                    <div class="info">
+                                                       {{ c[2] }} | {{ c[3] }}
+                                                       {% if c[6] == 1 %}（单周）{% elif c[6] == 2 %}（双周）{% endif %}
+                                                    </div>
+                                                </div>
+                                            {% endif %}
+                                        {% endfor %}
+                                    {% endif %}
+                                </td>
+                                {% endfor %}
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="mini-chat-box">
+                <div class="chat-history" id="chat-history">
+                    <div class="msg ai-msg">我是校园小助手，有问题可以随时问我~</div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="msg" placeholder="输入问题...">
+                    <button onclick="sendMsg()">发送</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h3 style="color:#1e40af;margin-bottom:20px;">添加课程</h3>
+            <form method="post" action="/add_schedule">
+                <div class="form-row">
+                    <label>课程名称</label>
+                    <input name="course_name" required placeholder="如：数据库原理">
+                </div>
+                <div class="form-row">
+                    <label>授课教师</label>
+                    <input name="teacher" placeholder="如：张老师">
+                </div>
+                <div class="form-row">
+                    <label>上课教室</label>
+                    <input name="classroom" placeholder="如：求真楼201">
+                </div>
+                <div class="form-row">
+                    <label>星期</label>
+                    <select name="week_day" required>
+                        <option value="1">周一</option>
+                        <option value="2">周二</option>
+                        <option value="3">周三</option>
+                        <option value="4">周四</option>
+                        <option value="5">周五</option>
+                        <option value="6">周六</option>
+                        <option value="7">周日</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label>节次</label>
+                    <select name="section" required>
+                        <option value="1">1-2节</option>
+                        <option value="2">3-4节</option>
+                        <option value="3">5-6节</option>
+                        <option value="4">7-8节</option>
+                        <option value="5">9-10节</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label>周次类型</label>
+                    <select name="week_type">
+                        <option value="0">全周</option>
+                        <option value="1">单周</option>
+                        <option value="2">双周</option>
+                    </select>
+                </div>
+                <div class="modal-btns">
+                    <button type="button" class="add-course-btn btn-cancel" onclick="document.getElementById('modal').style.display='none'">取消</button>
+                    <button type="submit" class="add-course-btn">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function sendMsg() {
+            let msg = document.getElementById('msg').value.trim();
+            if (!msg) return;
+            let history = document.getElementById('chat-history');
+            history.innerHTML += `<div class="msg user-msg">${msg}</div>`;
+            fetch('/ai_chat', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({msg: msg})
+            }).then(res => res.json()).then(data => {
+                history.innerHTML += `<div class="msg ai-msg">${data.answer}</div>`;
+                history.scrollTop = history.scrollHeight;
+            });
+            document.getElementById('msg').value = '';
+        }
+        document.getElementById('msg').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') sendMsg();
+        });
+    </script>
+</body>
+</html>

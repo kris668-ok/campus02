@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>绩点计算器 - 校园小助手</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        /* 额外样式 */
+        .gpa-card { background: #fff; border-radius: 12px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        .gpa-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .gpa-table th, .gpa-table td { border: 1px solid #e0e6ed; padding: 12px; text-align: center; }
+        .gpa-table th { background: #f0f4f9; color: #1e40af; }
+        .input-row { display: flex; gap: 15px; margin-bottom: 20px; align-items: center; }
+        .input-row input, .input-row select { flex: 1; padding: 10px 14px; border: 1px solid #ddd; border-radius: 8px; }
+        .btn-add { background: #1e40af; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+        .stats { background: #eef2f8; padding: 15px; border-radius: 8px; margin-top: 15px; text-align: center; font-size: 16px; }
+        .stats span { color: #1e40af; font-weight: bold; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <div class="header-bar">
+        <div class="title">校园小助手</div>
+        <div class="user-info">
+            欢迎你，{{ user }}
+            {% if admin %}
+            <a href="/admin" style="color:#ffd700;margin:0 10px;">管理后台</a>
+            {% endif %}
+            <a href="/profile" style="color:#ffd700;margin:0 10px;">个人中心</a>
+            <a href="/logout" class="logout">退出登录</a>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <!-- 左侧服务栏 -->
+        <div class="service-sidebar">
+            <h3>校园服务</h3>
+            <a href="/schedule" class="service-btn">📅 课程表管理</a>
+            <a href="/gpa" class="service-btn active">📊 绩点计算器</a>
+            <a href="/notice" class="service-btn">📢 校园通知</a>
+            <a href="/pdf2word" class="service-btn">📄 PDF 转 Word</a>
+            <a href="/ocr" class="service-btn">🔍 图片转文字</a>
+            <a href="/qrcode" class="service-btn">🖼️ 二维码生成</a>
+        </div>
+
+        <!-- 右侧内容 -->
+        <div class="content-container">
+            <div class="function-area">
+                <h2>📊 学分绩点计算器</h2>
+                
+                <!-- 1. 添加课程表单 -->
+                <div class="gpa-card">
+                    <h3>添加新课程</h3>
+                    <form action="/add_course" method="post" class="input-row">
+                        <input type="text" name="name" placeholder="课程名称（如：宏观经济学）" required>
+                        <input type="number" step="0.5" name="credit" placeholder="学分" min="0.5" max="10" required>
+                        
+                        <!-- 自动识别：输入数字就是百分制，选文字就是五级制 -->
+                        <input type="number" name="score" placeholder="百分制成绩" min="0" max="100" required oninput="this.removeAttribute('type');">
+                        <!-- 其实上面 input 会自动转文本，下面这个 select 备用 -->
+                        <select name="score" style="display:none;" id="grade-select">
+                            <option value="优">优</option>
+                            <option value="良">良</option>
+                            <option value="中">中</option>
+                            <option value="及格">及格</option>
+                            <option value="不及格">不及格</option>
+                        </select>
+
+                        <button type="submit" class="btn-add">+ 添加</button>
+                    </form>
+                </div>
+
+                <!-- 2. 课程列表与计算结果 -->
+                <div class="gpa-card">
+                    <h3>我的课程列表</h3>
+                    
+                    <table class="gpa-table">
+                        <thead>
+                            <tr>
+                                <th>课程名称</th>
+                                <th>学分</th>
+                                <th>成绩类型</th>
+                                <th>对应绩点</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for course in courses %}
+                            <tr>
+                                <td>{{ course[1] }}</td>
+                                <td>{{ course[2] }}</td>
+                                <td>{{ course[4] }}</td>
+                                <td>{{ course[3] }}</td>
+                                <td><a href="/delete_course/{{ course[0] }}" style="color:red;text-decoration:none;">删除</a></td>
+                            </tr>
+                            {% endfor %}
+                            {% if not courses %}
+                            <tr><td colspan="5">暂无课程，请添加课程</td></tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+
+                    <!-- 3. 统计结果 -->
+                    <div class="stats">
+                        <p>总学分：<span>{{ total_credit }}</span></p>
+                        <p>总绩点乘积：<span>{{ total_gpa_score }}</span></p>
+                        <p style="margin-top:10px;font-size:18px;">
+                            平均学分绩点(GPA)：<span style="color:#1e40af;font-size:22px;">{{ gpa }}</span>
+                        </p>
+                        <p style="font-size:12px;color:#999;margin-top:5px;">
+                            计算公式：GPA = Σ(学分×绩点) / 总学分
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
